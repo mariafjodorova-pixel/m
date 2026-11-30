@@ -163,9 +163,11 @@
         /* ---- one story across slides 1-3: cause -> consequence -> result.
            Card N on slide 1 leads to card N on slide 2, which is closed by card N on slide 3. ---- */
 
-        /* slides 1 and 2: five points per slide in a 2 x 3 grid */
+        /* slides 1 and 2: four points per slide in a 2 x 2 grid */
         .s-brief .challenges {
-            grid-template-rows: repeat(3, 1fr)
+            grid-template-rows: repeat(2, auto);
+            align-content: start;
+            row-gap: 56px
         }
 
         .s-brief .body {
@@ -224,7 +226,7 @@
             opacity: .7
         }
 
-        /* slide 3: five result cards, one per consequence, same order as slide 2 */
+        /* slide 3: four result cards, one per consequence, same order as slide 2 */
         .s-out .out {
             box-sizing: border-box
         }
@@ -240,17 +242,9 @@
             border-top: 1px solid var(--line, rgba(29, 29, 31, .14))
         }
 
-        /* five cards: three on the first row, two wider ones on the second */
+        /* four cards in a 2 x 2 grid */
         .s-out .outs {
-            grid-template-columns: repeat(6, 1fr)
-        }
-
-        .s-out .out {
-            grid-column: span 2
-        }
-
-        .s-out .out:nth-child(n+4) {
-            grid-column: span 3
+            grid-template-columns: repeat(2, 1fr)
         }
 
         /* cards without a picture use the full width */
@@ -337,12 +331,12 @@
                 </div>
             </section>
 
-            <!-- 1 · Before the project: five causes -->
+            <!-- 1 · Before the project: four causes -->
             <section class="slide swiper-slide s-brief" aria-label="Before the project">
                 <div class="frame">
                     <div class="head">
                         <p class="eyebrow" data-anim>1 · Before the project</p>
-                        <h2 class="h2" data-anim>Investor content lived on the corporate site, and five gaps held it back</h2>
+                        <h2 class="h2" data-anim>Investor content lived on the corporate site, and four gaps held it back</h2>
                     </div>
                     <div class="brief__obj" data-anim><img src="https://cdn.relayto.com/workspace/681cd5f91aa1320ced0500f4/files/adnoc-ir-case-study/assets/img/obj-slow-lg.jpg" alt="" width="1024" height="1024"></div>
                     <div class="body">
@@ -368,10 +362,6 @@
                             <li class="ch" data-rt-component="challenge" data-anim>
                                 <h3 class="ch__name" data-rt-field="name">Corporate release cycle</h3>
                                 <p class="ch__line" data-rt-field="line">Investor pages were a section of adnoc.ae, so every update needed a release and developer time.</p>
-                            </li>
-                            <li class="ch" data-rt-component="challenge" data-anim>
-                                <h3 class="ch__name" data-rt-field="name">No gate of their own</h3>
-                                <p class="ch__line" data-rt-field="line">Debt content sat on general corporate pages, with no access control built in.</p>
                             </li>
                         </ul>
                     </div>
@@ -408,11 +398,6 @@
                                 <p class="ch__line" data-rt-field="line">Each change waited for a release, leaving the equity story split across press releases.</p>
                                 <p class="ch__link" data-rt-field="link">Corporate release cycle</p>
                             </li>
-                            <li class="ch" data-rt-component="effect" data-anim>
-                                <h3 class="ch__name" data-rt-field="name">Compliance friction</h3>
-                                <p class="ch__line" data-rt-field="line">Debt content needed a residency check and a disclaimer before access.</p>
-                                <p class="ch__link" data-rt-field="link">No gate of their own</p>
-                            </li>
                         </ul>
                     </div>
                 </div>
@@ -423,7 +408,7 @@
                 <div class="frame">
                     <div class="head">
                         <p class="eyebrow" data-anim>3 · The solution</p>
-                        <h2 class="h2" data-anim>A no-code RELAYTO hub with live Euroland data closes all five</h2>
+                        <h2 class="h2" data-anim>A no-code RELAYTO hub with live Euroland data closes all four</h2>
                     </div>
                     <div class="body">
                         <ul class="outs">
@@ -452,12 +437,6 @@
                                 <p class="out__fig" data-rt-field="figure">−75%</p>
                                 <p class="out__line" data-rt-field="line">No developer time per update. First draft in 2 days, live in 3 months, in English and Arabic.</p>
                                 <p class="out__link" data-rt-field="link">Slow, costly updates</p>
-                            </li>
-                            <li class="out cut" data-rt-component="outcome" data-anim>
-                                <p class="out__area" data-rt-field="area">Compliance</p>
-                                <p class="out__fig" data-rt-field="figure">Built in</p>
-                                <p class="out__line" data-rt-field="line">A residency gate and disclaimer sit on the page, ahead of the debt content.</p>
-                                <p class="out__link" data-rt-field="link">Compliance friction</p>
                             </li>
                         </ul>
                     </div>
