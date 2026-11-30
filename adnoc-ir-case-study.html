@@ -40,8 +40,7 @@
       "label": "Consequence (the problem)", "title": "name", "repeat": true,
       "fields": [
         {"name": "name", "label": "Name", "type": "text", "maxLength": 40},
-        {"name": "line", "label": "One line", "type": "text", "multiline": true},
-        {"name": "link", "label": "Because of (the cause on slide 1)", "type": "text", "maxLength": 48}
+        {"name": "line", "label": "One line", "type": "text", "multiline": true}
       ]
     },
     "compare": {
@@ -121,7 +120,6 @@
         {"name": "area", "label": "Area", "type": "text", "maxLength": 24},
         {"name": "figure", "label": "Figure", "type": "text", "maxLength": 18},
         {"name": "line", "label": "One line", "type": "text", "multiline": true},
-        {"name": "link", "label": "Fixes (the consequence on slide 2)", "type": "text", "maxLength": 48},
         {"name": "image", "label": "Picture", "type": "image"},
         {"name": "indicative", "label": "Indicative figure (adds the * note)", "type": "toggle", "target": ":scope", "class": "is-indicative"}
       ]
@@ -181,51 +179,6 @@
             min-height: 0
         }
 
-        /* slide 1: the three goals */
-        .focus {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 8px 10px;
-            font-size: 17px
-        }
-
-        .focus__lead {
-            opacity: .7;
-            margin-right: 4px
-        }
-
-        .focus__chip {
-            display: inline-block;
-            padding: .32em .85em;
-            border: 1px solid #d9580b;
-            background: #fff;
-            color: #a8470a;
-            font-weight: 500
-        }
-
-        /* the link back to the previous slide ("Because of", "Fixes") */
-        .ch__link,
-        .out__link {
-            margin: 10px 0 0;
-            font-size: 17px;
-            font-weight: 600;
-            line-height: 1.3;
-            color: var(--amber-ink, #a3480b)
-        }
-
-        .ch__link::before {
-            content: "Because of  ·  ";
-            font-weight: 500;
-            opacity: .7
-        }
-
-        .out__link::before {
-            content: "Fixes  ·  ";
-            font-weight: 500;
-            opacity: .7
-        }
-
         /* slide 3: four result cards, one per consequence, same order as slide 2 */
         .s-out .out {
             box-sizing: border-box
@@ -233,13 +186,6 @@
 
         .s-out .out__line {
             min-height: 2.76em
-        }
-
-        .s-out .out__link {
-            grid-column: 1 / -1;
-            margin-top: 16px;
-            padding-top: 12px;
-            border-top: 1px solid var(--line, rgba(29, 29, 31, .14))
         }
 
         /* four cards in a 2 x 2 grid */
@@ -334,12 +280,6 @@
                     </div>
                     <div class="brief__obj" data-anim><img src="https://cdn.relayto.com/workspace/681cd5f91aa1320ced0500f4/files/adnoc-ir-case-study/assets/img/obj-slow-lg.jpg" alt="" width="1024" height="1024"></div>
                     <div class="body">
-                        <div class="focus" data-anim>
-                            <span class="focus__lead">What we set out to improve</span>
-                            <span class="focus__chip">Engagement</span>
-                            <span class="focus__chip">Incoming traffic</span>
-                            <span class="focus__chip">SEO &amp; AI readability</span>
-                        </div>
                         <ul class="challenges">
                             <li class="ch" data-rt-component="challenge" data-anim>
                                 <h3 class="ch__name" data-rt-field="name">No Euroland integration and interactivity</h3>
@@ -375,22 +315,18 @@
                             <li class="ch" data-rt-component="effect" data-anim>
                                 <h3 class="ch__name" data-rt-field="name">Outdated data and low engagement</h3>
                                 <p class="ch__line" data-rt-field="line">Prices, returns and filings lagged behind the market, and static pages gave investors little to engage with.</p>
-                                <p class="ch__link" data-rt-field="link">No Euroland integration and interactivity</p>
                             </li>
                             <li class="ch" data-rt-component="effect" data-anim>
                                 <h3 class="ch__name" data-rt-field="name">Lower discoverability</h3>
                                 <p class="ch__line" data-rt-field="line">Search and AI engines couldn't surface the Group's investor story.</p>
-                                <p class="ch__link" data-rt-field="link">Low visibility for LLMs</p>
                             </li>
                             <li class="ch" data-rt-component="effect" data-anim>
                                 <h3 class="ch__name" data-rt-field="name">No investor insight</h3>
                                 <p class="ch__line" data-rt-field="line">No view of what investors read, or of what they care about.</p>
-                                <p class="ch__link" data-rt-field="link">Static PDFs</p>
                             </li>
                             <li class="ch" data-rt-component="effect" data-anim>
                                 <h3 class="ch__name" data-rt-field="name">Slow, costly updates</h3>
                                 <p class="ch__line" data-rt-field="line">Each change waited for a release, leaving the equity story split across press releases.</p>
-                                <p class="ch__link" data-rt-field="link">Corporate release cycle</p>
                             </li>
                         </ul>
                     </div>
@@ -410,27 +346,23 @@
                                 <p class="out__area" data-rt-field="area">Engagement</p>
                                 <p class="out__fig" data-rt-field="figure">250%</p>
                                 <p class="out__line" data-rt-field="line">higher engagement, with live, interactive Euroland prices, charts and filings for all six companies.</p>
-                                <p class="out__link" data-rt-field="link">Outdated data and low engagement</p>
                                 <span class="out__pic"><img data-rt-field="image" src="https://cdn.relayto.com/workspace/681cd5f91aa1320ced0500f4/files/adnoc-ir-case-study/assets/img/obj-engagement.jpg" alt="" width="520" height="520"></span>
                             </li>
                             <li class="out cut" data-rt-component="outcome" data-anim>
                                 <p class="out__area" data-rt-field="area">SEO &amp; AI</p>
                                 <p class="out__fig" data-rt-field="figure">3.4x</p>
                                 <p class="out__line" data-rt-field="line">more visibility for LLMs, with AI crawlers welcome on one dedicated investor domain.</p>
-                                <p class="out__link" data-rt-field="link">Lower discoverability</p>
                                 <span class="out__pic"><img data-rt-field="image" src="https://cdn.relayto.com/workspace/681cd5f91aa1320ced0500f4/files/adnoc-ir-case-study/assets/img/obj-seo.jpg" alt="" width="520" height="520"></span>
                             </li>
                             <li class="out cut" data-rt-component="outcome" data-anim>
                                 <p class="out__area" data-rt-field="area">Analytics</p>
                                 <p class="out__fig" data-rt-field="figure">Every view</p>
                                 <p class="out__line" data-rt-field="line">is measured, so IR sees what investors read and what they care about.</p>
-                                <p class="out__link" data-rt-field="link">No investor insight</p>
                             </li>
                             <li class="out cut" data-rt-component="outcome" data-anim>
                                 <p class="out__area" data-rt-field="area">Production cost</p>
                                 <p class="out__fig" data-rt-field="figure">−75%</p>
                                 <p class="out__line" data-rt-field="line">No developer time per update. First draft in 2 days, live in 3 months, in English and Arabic.</p>
-                                <p class="out__link" data-rt-field="link">Slow, costly updates</p>
                             </li>
                         </ul>
                     </div>
