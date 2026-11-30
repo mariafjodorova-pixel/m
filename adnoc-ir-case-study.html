@@ -32,16 +32,16 @@
     "challenge": {
       "label": "Cause (before the project)", "title": "name", "repeat": true,
       "fields": [
-        {"name": "name", "label": "Name", "type": "text", "maxLength": 28},
+        {"name": "name", "label": "Name", "type": "text", "maxLength": 44},
         {"name": "line", "label": "One line", "type": "text", "multiline": true}
       ]
     },
     "effect": {
       "label": "Consequence (the problem)", "title": "name", "repeat": true,
       "fields": [
-        {"name": "name", "label": "Name", "type": "text", "maxLength": 28},
+        {"name": "name", "label": "Name", "type": "text", "maxLength": 40},
         {"name": "line", "label": "One line", "type": "text", "multiline": true},
-        {"name": "link", "label": "Because of (the cause on slide 1)", "type": "text", "maxLength": 40}
+        {"name": "link", "label": "Because of (the cause on slide 1)", "type": "text", "maxLength": 48}
       ]
     },
     "compare": {
@@ -121,7 +121,7 @@
         {"name": "area", "label": "Area", "type": "text", "maxLength": 24},
         {"name": "figure", "label": "Figure", "type": "text", "maxLength": 18},
         {"name": "line", "label": "One line", "type": "text", "multiline": true},
-        {"name": "link", "label": "Fixes (the consequence on slide 2)", "type": "text", "maxLength": 40},
+        {"name": "link", "label": "Fixes (the consequence on slide 2)", "type": "text", "maxLength": 48},
         {"name": "image", "label": "Picture", "type": "image"},
         {"name": "indicative", "label": "Indicative figure (adds the * note)", "type": "toggle", "target": ":scope", "class": "is-indicative"}
       ]
@@ -342,8 +342,8 @@
                         </div>
                         <ul class="challenges">
                             <li class="ch" data-rt-component="challenge" data-anim>
-                                <h3 class="ch__name" data-rt-field="name">No Euroland integration</h3>
-                                <p class="ch__line" data-rt-field="line">Share data for the six listed companies sat on six separate sites.</p>
+                                <h3 class="ch__name" data-rt-field="name">No Euroland integration and interactivity</h3>
+                                <p class="ch__line" data-rt-field="line">Share data for the six listed companies sat on six separate sites, with nothing interactive.</p>
                             </li>
                             <li class="ch" data-rt-component="challenge" data-anim>
                                 <h3 class="ch__name" data-rt-field="name">Low visibility for LLMs</h3>
@@ -373,9 +373,9 @@
                     <div class="body">
                         <ul class="challenges">
                             <li class="ch" data-rt-component="effect" data-anim>
-                                <h3 class="ch__name" data-rt-field="name">Outdated data</h3>
-                                <p class="ch__line" data-rt-field="line">Prices, returns and filings on the page lagged behind the market.</p>
-                                <p class="ch__link" data-rt-field="link">No Euroland integration</p>
+                                <h3 class="ch__name" data-rt-field="name">Outdated data and low engagement</h3>
+                                <p class="ch__line" data-rt-field="line">Prices, returns and filings lagged behind the market, and static pages gave investors little to engage with.</p>
+                                <p class="ch__link" data-rt-field="link">No Euroland integration and interactivity</p>
                             </li>
                             <li class="ch" data-rt-component="effect" data-anim>
                                 <h3 class="ch__name" data-rt-field="name">Lower discoverability</h3>
@@ -409,8 +409,8 @@
                             <li class="out cut" data-rt-component="outcome" data-anim>
                                 <p class="out__area" data-rt-field="area">Engagement</p>
                                 <p class="out__fig" data-rt-field="figure">250%</p>
-                                <p class="out__line" data-rt-field="line">higher engagement, with live Euroland prices, charts and filings for all six companies.</p>
-                                <p class="out__link" data-rt-field="link">Outdated data</p>
+                                <p class="out__line" data-rt-field="line">higher engagement, with live, interactive Euroland prices, charts and filings for all six companies.</p>
+                                <p class="out__link" data-rt-field="link">Outdated data and low engagement</p>
                                 <span class="out__pic"><img data-rt-field="image" src="https://cdn.relayto.com/workspace/681cd5f91aa1320ced0500f4/files/adnoc-ir-case-study/assets/img/obj-engagement.jpg" alt="" width="520" height="520"></span>
                             </li>
                             <li class="out cut" data-rt-component="outcome" data-anim>
