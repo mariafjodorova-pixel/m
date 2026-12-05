@@ -126,7 +126,10 @@
     // imperfect (only imperfective verbs have it here): same vowel as the аз-form of the present
     if (f.imp) st.imp = f.imp.map(function (w) { return at(w, s1); });
     // -л participle: same vowel as the aorist; participles in -ъл are left unmarked (stress may move: дошъл / дошли́)
-    if (f.part.m.slice(-2) !== "ъл" && !unsure) ["m", "f", "n", "pl"].forEach(function (k) { st.part[k] = at(f.part[k], aIdx); });
+    var ohEnd = endStressed && f.aor[0].slice(-2) === "ох";
+    // monosyllabic masculine (пил, чел, спал): the stress of пи́ла / пила́ is not certain, so f / n / pl stay unmarked
+    var monoM = vowelPos(f.part.m).length === 1;
+    if (f.part.m.slice(-2) !== "ъл" && !unsure && !ohEnd) ["m", "f", "n", "pl"].forEach(function (k) { st.part[k] = monoM && k !== "m" ? -1 : at(f.part[k], aIdx); });
     // imperative
     if (!f.impv || unsure) { /* no imperative (мога), or uncertain */ }
     else if (IMPV_IRR[f.impv[0]] || IMPV_IRR[f.impv[1]] || /^(виж|дай|влез|слез)$/.test(f.impv[0])) {
@@ -162,7 +165,7 @@
       id: idx, impf: impf, pf: r[1] ? conjugate(r[1], o.xp) : null, single: !r[1],
       se: se, seI: se, seP: o.sePf || se, opt: o.opt || "", tail: o.tail || "",
       ru: r[2], ex: r[3], note: o.note || null, extra: !!o.extra,
-      only3: !!o.only3, noQ: !!o.noQ, negF: o.negW ? conjugate(o.negW) : null,
+      only3: !!o.only3, noAor: !!o.noAor, noQ: !!o.noQ, negF: o.negW ? conjugate(o.negW) : null,
       pron: PRON[impf.inf + (se ? " " + se : "")] || ""
     };
   });
@@ -547,6 +550,7 @@
     only3: { ru: "Безличный глагол: только «трябва» (3-е лицо).", bg: "Безличен глагол: само „трябва“ (3 л. ед.ч.)." },
     impf: { ru: "Имперфект СВ почти не используется — берите НСВ.", bg: "Имперфект от свършен вид почти не се използва – вземете НСВ." },
     impv: { ru: "Повелительное есть только для «ти» и «вие».", bg: "Повелително има само за „ти“ и „вие“." },
+    noAor: { ru: "У этого глагола нет аориста: прошедшее выражается формой «трябваше».", bg: "Този глагол няма аорист: минало се изразява с „трябваше“." },
     noImpv: { ru: "У этого глагола нет повелительного наклонения.", bg: "Този глагол няма повелително наклонение." },
     q: { ru: "Такой вопрос почти не употребляется.", bg: "Такъв въпрос почти не се използва." },
     qImpv: { ru: "У повелительного наклонения нет вопроса.", bg: "Повелителното наклонение няма въпрос." },
@@ -598,6 +602,7 @@
     function impvWord() { var k = i === 1 ? 0 : 1; word(f.impv[k], i === 1 ? ["и", "й"] : ["ете", "йте"], "end-impv", undefined, f.st.impv[k]); }
 
     if (tid === "imperfect" && (pf || !f.imp)) return { na: L(NA.impf) };
+    if (tid === "aorist" && v.noAor) return { na: L(NA.noAor) };
     if (tid === "impv") {
       if (i !== 1 && i !== 4) return { na: L(NA.impv) };
       if (!f.impv) return { na: L(NA.noImpv) };
